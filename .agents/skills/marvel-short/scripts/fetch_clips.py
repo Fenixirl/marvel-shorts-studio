@@ -5,11 +5,13 @@ import shutil
 import subprocess
 import sys
 
+os.environ["PATH"] = f"{os.path.expanduser('~/.deno/bin')}:{os.environ.get('PATH', '')}"
 
 CLIENT_STRATEGIES = [
     [],
-    ["--extractor-args", "youtube:player_client=android"],
-    ["--extractor-args", "youtube:player_client=tv_embedded"],
+    ["--extractor-args", "youtube:player_client=tv_samsung"],
+    ["--extractor-args", "youtube:player_client=visionos"],
+    ["--extractor-args", "youtube:player_client=web_embedded"],
 ]
 
 
