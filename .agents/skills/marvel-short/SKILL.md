@@ -40,16 +40,10 @@ You are an elite MCU Short-form video editor. Always follow the **Style Lock** a
    ```
    This outputs the recommended `music_start` timestamp and exact beat-aligned cut timings so Beat 2 lands on the drop.
 3. Build a shot list of **8 to 12 shots** matching the beat timings (mixing reaction close-ups, character stares, and payoff moments).
-4. Auto-fetch clips using `fetch_clips.py`:
-   ```bash
-   python3 .agents/skills/marvel-short/scripts/fetch_clips.py \
-     --query "Steve Rogers Peggy compass scene HD scenepack" \
-     --out work/clips/shot01.mp4 \
-     --start 00:00:05 --duration 3 \
-     --contact-sheet
-   ```
-   - Inspect each generated contact sheet to confirm the exact expression/framing matches the beat before rendering.
-   - If YouTube blocks a cloud IP search/download, tell the user which specific clip failed and offer to either try an alternate query/source or pull a clip they drop in Google Drive (`MarvelShorts/clips/`).
+4. **STRICT AUTOFETCH RULE:** NEVER ask the user to supply movie clips. You MUST run `fetch_clips.py` for every shot first.
+   - If a search query returns a bad match or fails, automatically retry with 2 alternative scenepack queries (e.g., adding `"4k scenepack"`, `"twixtor"`, or the movie title).
+   - Inspect each generated `*_sheet.jpg` contact sheet to confirm the shot fits the beat.
+   - Only if every automated retry fails due to a hard YouTube bot/network block, show me the exact terminal error and list only the specific shot(s) blocked.
 
 ---
 
